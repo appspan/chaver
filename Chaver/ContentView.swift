@@ -1,24 +1,33 @@
-//
-//  ContentView.swift
-//  Chaver
-//
-//  Created by David Coletta on 3/5/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+        TabView {
+            NavigationStack {
+                RecordView()
+            }
+            .tabItem {
+                Label("Record", systemImage: "mic.fill")
+            }
 
-#Preview {
-    ContentView()
+            NavigationStack {
+                AskView()
+            }
+            .tabItem {
+                Label("Ask", systemImage: "bubble.left.and.bubble.right.fill")
+            }
+
+            TranscriptsView()
+            .tabItem {
+                Label("Transcripts", systemImage: "list.bullet.rectangle")
+            }
+        }
+        .onAppear {
+            TranscriptionManager.requestPermission { granted in
+                if !granted {
+                    print("Speech recognition permission denied.")
+                }
+            }
+        }
+    }
 }

@@ -1,17 +1,15 @@
-//
-//  ChaverApp.swift
-//  Chaver
-//
-//  Created by David Coletta on 3/5/26.
-//
-
 import SwiftUI
 
 @main
 struct ChaverApp: App {
+    @State private var audioManager = AudioRecorderManager()
+    @State private var memoStore = MemoStore()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(audioManager)
+                .environment(memoStore)
         }
     }
 }
