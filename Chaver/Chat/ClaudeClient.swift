@@ -8,7 +8,8 @@ enum ClaudeClient {
         You are a memory assistant helping an elderly user recall information \
         from their voice recordings. Answer questions using only the \
         information provided below. If you cannot find the answer, \
-        say so clearly and briefly.
+        say so clearly and briefly. Keep answers conversational and brief, \
+        as they will be read aloud to the user.
 
         --- RECORDINGS ---
         \(context)
