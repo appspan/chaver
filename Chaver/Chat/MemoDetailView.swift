@@ -6,12 +6,13 @@ struct MemoDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(memo.timestamp, style: .date)
-                    .font(.headline)
-                + Text("  ")
-                + Text(memo.timestamp, style: .time)
-                    .font(.headline)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 6) {
+                    Text(memo.timestamp, style: .date)
+                        .font(.headline)
+                    Text(memo.timestamp, style: .time)
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
+                }
 
                 Text(memo.transcript)
                     .font(.body)

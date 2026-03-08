@@ -37,7 +37,10 @@ private struct MemoRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(memo.timestamp, style: .date) + Text(" ") + Text(memo.timestamp, style: .time)
+            HStack(spacing: 4) {
+                Text(memo.timestamp, style: .date)
+                Text(memo.timestamp, style: .time)
+            }
             Text(preview)
                 .font(.footnote)
                 .foregroundStyle(.secondary)

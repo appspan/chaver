@@ -5,7 +5,7 @@ import AVFoundation
 
 @Observable
 private final class SpeechController: NSObject, AVSpeechSynthesizerDelegate {
-    private let synthesizer = AVSpeechSynthesizer()
+    nonisolated(unsafe) private let synthesizer = AVSpeechSynthesizer()
     var isSpeaking = false
 
     override init() {

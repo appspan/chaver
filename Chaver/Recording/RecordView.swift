@@ -3,6 +3,7 @@ import SwiftUI
 struct RecordView: View {
     @Environment(AudioRecorderManager.self) private var audioManager
     @Environment(MemoStore.self) private var memoStore
+    @Environment(ReminderStore.self) private var reminderStore
 
     @State private var statusLabel = "Idle"
 
@@ -53,6 +54,12 @@ struct RecordView: View {
             case .success(let transcript):
                 memoStore.add(transcript: transcript, audioFileURL: fileURL)
                 statusLabel = "Saved"
+                Task {
+                    if let candidate = await ReminderManager.detect(transcript: transcript) {
+                        reminderStore.add(candidate)
+                        try? await ReminderManager.schedule(candidate)
+                    }
+                }
             case .failure(let error):
                 audioManager.errorMessage = error.localizedDescription
                 statusLabel = "Idle"

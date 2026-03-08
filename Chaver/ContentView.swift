@@ -21,6 +21,11 @@ struct ContentView: View {
             .tabItem {
                 Label("Transcripts", systemImage: "list.bullet.rectangle")
             }
+
+            RemindersView()
+            .tabItem {
+                Label("Reminders", systemImage: "bell.fill")
+            }
         }
         .onAppear {
             TranscriptionManager.requestPermission { granted in
